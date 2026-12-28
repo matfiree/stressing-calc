@@ -1,5 +1,5 @@
 // Naikkan nombor V setiap kali kau ubah index.html supaya pengguna dapat versi baru.
-var V="stressing-v8";
+var V="stressing-v11";
 var CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 
 self.addEventListener("install",function(e){

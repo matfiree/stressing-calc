@@ -18,6 +18,6 @@ app.netlify.com/drop, seret folder ni.
 iPhone Safari: Share > Add to Home Screen. Android Chrome: menu > Install app.
 
 ## Bila ubah app
-Gantikan index.html, dan naikkan nombor `stressing-v8` dalam sw.js (v9, v10...).
+Gantikan index.html, dan naikkan nombor `stressing-v11` dalam sw.js (v9, v10...).
 
 Catatan: rekod disimpan dalam browser masing-masing. Dapatkan kebenaran Nehemiah untuk logo dan format sheet, dan minta jurutera sahkan formula sebelum guna rasmi.

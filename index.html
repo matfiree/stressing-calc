@@ -168,6 +168,13 @@ input:disabled{opacity:.5}
 #nojs .nj-en{color:var(--muted);font-size:14px}
 .js #nojs{display:none}
 html:not(.js) main,html:not(.js) #splash{display:none}
+.tnw{display:flex;align-items:stretch;margin-top:3px;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.tnw:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.tnw input{margin:0;border:0;border-radius:0;background:transparent;min-width:0;flex:1}
+.tnw input:focus{box-shadow:none}
+.oh{display:flex;flex:none;border-right:1.5px solid var(--line)}
+.oh button{padding:0 12px;min-width:40px;border-radius:0;font-size:18px;letter-spacing:0;background:transparent;color:var(--muted)}
+.oh button.on{background:var(--accent);color:var(--accent-ink)}
 </style>
 </head>
 <body>
@@ -185,7 +192,7 @@ html:not(.js) main,html:not(.js) #splash{display:none}
 <legend>Tendon</legend>
 <div class="seg"><button type="button" id="mm" class="on">Multijack</button><button type="button" id="mn">Monojack</button></div>
 <div class="grid">
-<label>Tendon no.<input id="tid" placeholder="0"></label>
+<label>Tendon no.<div class="tnw"><span class="oh"><button type="button" id="o1" title="Horizontal" aria-label="Horizontal">H</button><button type="button" id="o2" title="Vertical" aria-label="Vertical">V</button></span><input id="tid" placeholder="0"></div></label>
 <label>Theoretical extension<input id="theo" type="number" inputmode="decimal" placeholder="0"></label>
 <label><span data-i="tol"></span><input id="tol" type="number" inputmode="decimal" placeholder="0"></label>
 <span></span>
@@ -240,7 +247,6 @@ html:not(.js) main,html:not(.js) #splash{display:none}
 <label>Project<input id="hf_project"></label>
 <label>Job no.<input id="hf_job"></label>
 <label>Bridge / Slab mark<input id="hf_mark"></label>
-<label>Beam / Slab no.<input id="hf_beam"></label>
 <label>Jack type &amp; serial no.<input id="hf_jack"></label>
 <label>Pressure gauge no.<input id="hf_gauge"></label>
 <label>Date<input id="hf_date"></label>
@@ -268,13 +274,13 @@ html:not(.js) main,html:not(.js) #splash{display:none}
 var $=function(i){return document.getElementById(i)};
 var T={
 ms:{tol:"Toleransi (±%)",pf:"Pressure akhir",pi:"Pressure initial",lgMulti:"Bacaan ikut pressure",add:"Tambah",thRead:"Bacaan",thAdd:"Tambah",ret:"Bacaan lepas lock-off (balik ke pressure awal)",lgMono:"Extension tiap strand",h1:"1 kepala",h2:"2 kepala",rd:"Bacaan strand (mm)",rd2:"Bacaan hujung 2 (mm), ditambah terus",save:"Simpan rekod",reset:"Kosongkan bacaan",lgRec:"Rekod",thTeori:"Teori",thAkhir:"Akhir",thBeza:"Beza",empty:"Belum ada rekod lagi.",copy:"Salin rekod",clear:"Padam semua rekod",
-st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"Hujung 2",e2s:"Bacaan awal",e2f:"Bacaan akhir",e2r:"Lepas lock-off",rEnd2a:"Hujung 2: tambahan",rEnd2d:"Hujung 2: draw-in",viewAll:"Lihat semua rekod",sCopy:"Salin",ns:"Bilangan strand",m9:"Pilih bilangan strand dulu.",disc:"Alat bantu kiraan sahaja. Sila semak dan sahkan keputusan dengan jurutera bertauliah.",lgInfo:"Maklumat sheet",viewSheet:"Lihat sheet",sPrint:"Cetak / PDF",sClose:"Tutup",sHint:"Screenshot, atau Share → Print → Simpan PDF.",sSheet:"Sheet",sSelect:"Pilih",sAll:"Pilih semua",sNone:"Nyahpilih semua",selN:"dipilih",recs:"rekod",sDel:"Padam",sCancel:"Batal",hold:"Tekan lama pada tendon untuk salin atau padam.",confirmDel1:"Padam rekod",hideAll:"Sembunyi rekod",noCalc:"Tiada butiran kiraan (rekod lama).",s1h:"Peringkat 1",s2h:"Peringkat 2 (mula semula dari pressure terakhir)",rStage2:"Peringkat 2",m8:"Masukkan bacaan peringkat 2.",capNo:"Jawapan akhir",m6:"Masukkan toleransi.",m7:"Masukkan pressure akhir dan pressure initial (initial mesti lebih kecil).",afterInit:"Pressure selepas initial: ",capLim:"Jawapan akhir (had ±",rDiff:"Beza",rScale:"Skala ke pressure 0",rDraw:"Draw-in lock-off",rEnd2:"Hujung 2: purata",rAvg:"Purata bacaan",rFinal:"Extension akhir",target:"Sasaran bacaan: ",noread:"Belum ada bacaan.",pass:"LULUS",fail:"GAGAL",limit:"had ±",
+st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"Hujung 2",e2s:"Bacaan awal",e2f:"Bacaan akhir",e2r:"Lepas lock-off",rEnd2a:"Hujung 2: tambahan",rEnd2d:"Hujung 2: draw-in",viewAll:"Lihat semua rekod",sCopy:"Salin",oH:"Horizontal",oV:"Vertical",m10:"Pilih Horizontal atau Vertical dulu.",ns:"Bilangan strand",m9:"Pilih bilangan strand dulu.",disc:"Alat bantu kiraan sahaja. Sila semak dan sahkan keputusan dengan jurutera bertauliah.",lgInfo:"Maklumat sheet",viewSheet:"Lihat sheet",sPrint:"Cetak / PDF",sClose:"Tutup",sHint:"Screenshot, atau Share → Print → Simpan PDF.",sSheet:"Sheet",sSelect:"Pilih",sAll:"Pilih semua",sNone:"Nyahpilih semua",selN:"dipilih",recs:"rekod",sDel:"Padam",sCancel:"Batal",hold:"Tekan lama pada tendon untuk salin atau padam.",confirmDel1:"Padam rekod",hideAll:"Sembunyi rekod",noCalc:"Tiada butiran kiraan (rekod lama).",s1h:"Peringkat 1",s2h:"Peringkat 2 (mula semula dari pressure terakhir)",rStage2:"Peringkat 2",m8:"Masukkan bacaan peringkat 2.",capNo:"Jawapan akhir",m6:"Masukkan toleransi.",m7:"Masukkan pressure akhir dan pressure initial (initial mesti lebih kecil).",afterInit:"Pressure selepas initial: ",capLim:"Jawapan akhir (had ±",rDiff:"Beza",rScale:"Skala ke pressure 0",rDraw:"Draw-in lock-off",rEnd2:"Hujung 2: purata",rAvg:"Purata bacaan",rFinal:"Extension akhir",target:"Sasaran bacaan: ",noread:"Belum ada bacaan.",pass:"LULUS",fail:"GAGAL",limit:"had ±",
 m1:"Masukkan bacaan pressure dan bacaan lepas lock-off.",m2:"Masukkan bacaan hujung 2.",m3:"Masukkan bacaan strand.",m4:"Masukkan theoretical extension.",m5:"Isi bacaan dan theoretical dulu.",copied:"Dah salin",nocopy:"Tak boleh salin",confirmDel:"Padam semua rekod?",rm:"Buang",hdr:"Tendon\tJenis\tTeori(mm)\tAkhir(mm)\tBeza(%)\tStatus\n"},
 en:{tol:"Tolerance (±%)",pf:"Final pressure",pi:"Initial pressure",lgMulti:"Readings by pressure",add:"Add",thRead:"Reading",thAdd:"Added",ret:"Reading after lock-off (back to initial pressure)",lgMono:"Extension per strand",h1:"Single end",h2:"Double end",rd:"Strand reading (mm)",rd2:"End 2 reading (mm), added directly",save:"Save record",reset:"Clear readings",lgRec:"Records",thTeori:"Theory",thAkhir:"Final",thBeza:"Diff",empty:"No records yet.",copy:"Copy records",clear:"Delete all records",
-st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"End 2",e2s:"Start reading",e2f:"Final reading",e2r:"After lock-off",rEnd2a:"End 2: added",rEnd2d:"End 2: draw-in",viewAll:"View all records",sCopy:"Copy",ns:"Number of strands",m9:"Select the number of strands first.",disc:"Calculation aid only. Please verify the results with a qualified engineer.",lgInfo:"Sheet details",viewSheet:"View sheet",sPrint:"Print / PDF",sClose:"Close",sHint:"Screenshot, or Share → Print → Save as PDF.",sSheet:"Sheet",sSelect:"Select",sAll:"Select all",sNone:"Deselect all",selN:"selected",recs:"records",sDel:"Delete",sCancel:"Cancel",hold:"Press and hold a tendon to copy or delete.",confirmDel1:"Delete record",hideAll:"Hide records",noCalc:"No calculation details (older record).",s1h:"Stage 1",s2h:"Stage 2 (restart from the last pressure)",rStage2:"Stage 2",m8:"Enter the stage 2 readings.",capNo:"Final answer",m6:"Enter the tolerance.",m7:"Enter the final pressure and the initial pressure (initial must be smaller).",afterInit:"Pressure after initial: ",capLim:"Final answer (limit ±",rDiff:"Difference",rScale:"Scaled to pressure 0",rDraw:"Lock-off draw-in",rEnd2:"End 2: average",rAvg:"Average reading",rFinal:"Final extension",target:"Target reading: ",noread:"No readings yet.",pass:"PASS",fail:"FAIL",limit:"limit ±",
+st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"End 2",e2s:"Start reading",e2f:"Final reading",e2r:"After lock-off",rEnd2a:"End 2: added",rEnd2d:"End 2: draw-in",viewAll:"View all records",sCopy:"Copy",oH:"Horizontal",oV:"Vertical",m10:"Select Horizontal or Vertical first.",ns:"Number of strands",m9:"Select the number of strands first.",disc:"Calculation aid only. Please verify the results with a qualified engineer.",lgInfo:"Sheet details",viewSheet:"View sheet",sPrint:"Print / PDF",sClose:"Close",sHint:"Screenshot, or Share → Print → Save as PDF.",sSheet:"Sheet",sSelect:"Select",sAll:"Select all",sNone:"Deselect all",selN:"selected",recs:"records",sDel:"Delete",sCancel:"Cancel",hold:"Press and hold a tendon to copy or delete.",confirmDel1:"Delete record",hideAll:"Hide records",noCalc:"No calculation details (older record).",s1h:"Stage 1",s2h:"Stage 2 (restart from the last pressure)",rStage2:"Stage 2",m8:"Enter the stage 2 readings.",capNo:"Final answer",m6:"Enter the tolerance.",m7:"Enter the final pressure and the initial pressure (initial must be smaller).",afterInit:"Pressure after initial: ",capLim:"Final answer (limit ±",rDiff:"Difference",rScale:"Scaled to pressure 0",rDraw:"Lock-off draw-in",rEnd2:"End 2: average",rAvg:"Average reading",rFinal:"Final extension",target:"Target reading: ",noread:"No readings yet.",pass:"PASS",fail:"FAIL",limit:"limit ±",
 m1:"Enter the pressure readings and the lock-off reading.",m2:"Enter the end 2 readings.",m3:"Enter the strand readings.",m4:"Enter the theoretical extension.",m5:"Fill in the readings and theoretical first.",copied:"Copied",nocopy:"Can't copy",confirmDel:"Delete all records?",rm:"Remove",hdr:"Tendon\tType\tTheory(mm)\tFinal(mm)\tDiff(%)\tStatus\n"}
 };
-var nstr=0,showAll=false,lang="ms",mode="multi",heads=1,mheads=1,stages=1,reads=[],reads2=[],steps=[],steps2=[],recs=[],cur=null;
+var orient="",nstr=0,showAll=false,lang="ms",mode="multi",heads=1,mheads=1,stages=1,reads=[],reads2=[],steps=[],steps2=[],recs=[],cur=null;
 try{var sl=localStorage.getItem("ptlang");if(sl==="en"||sl==="ms")lang=sl}catch(e){}
 try{var s=localStorage.getItem("ptrecs3");if(s)recs=JSON.parse(s)}catch(e){}
 function L(k){return T[lang][k]}
@@ -339,12 +345,13 @@ function calc(){
   if(isNaN(total)){st.className="status idle";st.textContent=mode==="multi"?(stages===2&&steps.length>=2&&steps2.length<2?L("m8"):(stages===2&&mheads===2&&!isNaN(num("ret"))?L("m2"):L("m1"))):(!nstr?L("m9"):(reads.length===nstr&&!(pi>0&&pf>0)?L("m7"):(reads.length===nstr&&heads===2&&reads2.length<nstr?L("m2")+" ("+reads2.length+"/"+nstr+")":L("m3")+" ("+reads.length+"/"+nstr+")")));return}
   if(isNaN(th)||th<=0){st.className="status idle";st.textContent=L("m4");return}
   if(!tolSet){st.className="status idle";st.textContent=L("m6");return}
+  if(!orient){st.className="status idle";st.textContent=L("m10");return}
   var d=(total-th)/th*100,ok=Math.abs(d)<=tol;
   $("total").textContent=(d>=0?"+":"")+f(d,2)+"%";$("rows").innerHTML=rows+row(L("rFinal"),f(total,2)+" mm");
   $("remarks").innerHTML=remarks+"<br>("+f(total,2)+" − "+th+") / "+th+" × 100 = "+f(d,2)+"%";
   st.className="status "+(ok?"ok":"bad");
   st.textContent=(ok?L("pass"):L("fail"))+": "+L("limit")+tol+"%";
-  cur={id:$("tid").value||"T?",mode:mode,heads:mode==="mono"?heads:(stages===2?mheads:1),th:th,total:total,d:d,ok:ok,tol:tol,stages:stages,rem:$("remarks").innerHTML.split("<br>"),raw:mode==="mono"?{reads:reads.slice(),reads2:reads2.slice(),pf:pf,pi:pi}:{steps:steps.slice(),steps2:steps2.slice(),ret:num("ret"),e2s:num("e2s"),e2f:num("e2f"),e2r:num("e2r")}};
+  cur={id:$("tid").value||"T?",mode:mode,heads:mode==="mono"?heads:(stages===2?mheads:1),th:th,total:total,d:d,ok:ok,tol:tol,stages:stages,orient:orient,rem:$("remarks").innerHTML.split("<br>"),raw:mode==="mono"?{reads:reads.slice(),reads2:reads2.slice(),pf:pf,pi:pi}:{steps:steps.slice(),steps2:steps2.slice(),ret:num("ret"),e2s:num("e2s"),e2f:num("e2f"),e2r:num("e2r")}};
 }
 function render(){
   var tb=document.querySelector("#tbl tbody");tb.innerHTML="";
@@ -358,7 +365,7 @@ function render(){
   $("viewall").hidden=!recs.length;$("viewsheet").hidden=!recs.length;if(!recs.length){showAll=false;selMode=false;picked={}}$("allrec").hidden=!showAll;$("viewall").textContent=L(showAll?"hideAll":"viewAll");if(showAll)renderAll();
 }
 function persist(){try{localStorage.setItem("ptrecs3",JSON.stringify(recs))}catch(e){}}
-var INF=["project","job","mark","beam","jack","gauge","date","sheetno"];
+var INF=["project","job","mark","jack","gauge","date","sheetno"];
 function getInfo(){var o={};INF.forEach(function(k){o[k]=$("hf_"+k).value});return o}
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function n2(x){return String(+x.toFixed(2))}
@@ -382,17 +389,17 @@ var CAP=18;
 function buildSheet(list){
   var o=getInfo(),lg=document.querySelector(".logo"),base=parseInt(o.sheetno,10);
   var m=function(k,v){return '<div><b>'+k+' :</b> '+esc(v)+'</div>'};
-  var pages=[],pg=[],used=0;
-  list.forEach(function(r){var sr=sheetRows(r),need=sr.rows.length+1;if(pg.length&&used+need>CAP){pages.push(pg);pg=[];used=0}pg.push(sr);used+=need});
-  if(pg.length)pages.push(pg);
+  var pages=[],pg=[],used=0,pgO=null;
+  list.forEach(function(r){var sr=sheetRows(r),need=sr.rows.length+1,ro=r.orient||"";if(pg.length&&(used+need>CAP||ro!==pgO)){pages.push({o:pgO,e:pg});pg=[];used=0}pgO=ro;pg.push(sr);used+=need});
+  if(pg.length)pages.push({o:pgO,e:pg});
   var foot='<div class="gi"><b>GENERAL INFORMATION</b><br>1 in = 25.4 mm<br>1 Bar = 1.02 kgf/cm\u00b2 = 14.5 p.s.i<br>1 N/mm\u00b2 = 145.04 p.s.i<br>1 N/mm\u00b2 = 10 Bar</div>'
     +'<div class="sg"><span>PREPARED BY : NEHEMIAH PRESTRESS</span><span>VERIFIED BY: CONTRACTOR</span><span>WITNESSED BY : C.O.W. / R. ENGINEER</span></div>'
     +'<div class="sg2"><div>SIGNATURE :<br>NAME :<br>DATE :</div><div>SIGNATURE :<br>NAME :<br>DATE :</div><div>SIGNATURE :<br>NAME :<br>DATE :</div></div>';
   var html="";
-  pages.forEach(function(entries,k){
+  pages.forEach(function(page,k){var entries=page.e;
     var sn=isNaN(base)?o.sheetno:String(base+k),usedRows=0;
     var h='<div class="pg"><div class="hd"><div><div class="co">NEHEMIAH PRESTRESS SDN BHD</div><div class="addr">NO.45-3, Jalan PJU 5/20,<br>The Strand, Kota Damansara,<br>47810 Petaling Jaya,<br>Selangor Darul Ehsan, Malaysia.<br>KL Tel : 03-6142 6638 &nbsp; Fax : 03-6142 6693<br>PG Tel : 04-826 5071 &nbsp; Fax : 04-826 5860</div></div>'+(lg?'<img class="plogo" alt="" src="'+lg.src+'">':'')+'</div>';
-    h+='<div class="ttl">STRESSING RECORD SHEET</div><div class="meta">'+m("PROJECT",o.project)+m("JACK TYPE &amp; SERIAL NO.",o.jack)+m("JOB NO.",o.job)+m("PRESSURE GAUGE NO.",o.gauge)+m("BRIDGE / SLAB MARK",o.mark)+m("DATE",o.date)+m("BEAM / SLAB NO.",o.beam)+m("SHEET NO.",sn)+'</div>';
+    h+='<div class="ttl">STRESSING RECORD SHEET</div><div class="meta">'+m("PROJECT",o.project)+m("JACK TYPE &amp; SERIAL NO.",o.jack)+m("JOB NO.",o.job)+m("PRESSURE GAUGE NO.",o.gauge)+m("BRIDGE / SLAB MARK",o.mark)+m("DATE",o.date)+m("BEAM / SLAB NO.",page.o==="V"?"VERTICAL":(page.o==="H"?"HORIZONTAL":""))+m("SHEET NO.",sn)+'</div>';
     h+='<table><thead><tr><th>TENDON<br>NO.</th><th>PRESSURE<br>(Bar / p.s.i.)</th><th>MEASURED<br>EXTENSION</th><th>DIFF.<br>EXTENSION</th><th>THEORETICAL<br>EXTENSION</th><th>REMARKS</th></tr></thead><tbody>';
     entries.forEach(function(sr){
       var n=sr.rows.length+1;usedRows+=n;
@@ -439,7 +446,7 @@ var cfmFn=null;
 function ask(msg,yes,fn){$("cmsg").textContent=msg;$("cyes").textContent=yes;cfmFn=fn;$("cfm").hidden=false}
 function closeCfm(){$("cfm").hidden=true;cfmFn=null}
 var selIdx=-1;
-function typeLabel(r){return r.id+" \u00b7 "+(r.mode==="mono"?"Monojack":"Multi"+(r.stages===2?" 60UTS":(r.stages===1?" 75UTS":"jack")))+(r.heads===2?" \u00b7 "+L("h2"):"")}
+function typeLabel(r){return r.id+" \u00b7 "+(r.mode==="mono"?"Monojack":"Multi"+(r.stages===2?" 60UTS":(r.stages===1?" 75UTS":"jack")))+(r.heads===2?" \u00b7 "+L("h2"):"")+(r.orient==="V"?" \u00b7 Vertical":(r.orient==="H"?" \u00b7 Horizontal":""))}
 function recText(r){return typeLabel(r)+"\n"+(r.rem||[]).join("\n")+"\n"+L("thTeori")+" "+r.th+" \u00b7 "+L("thAkhir")+" "+f(r.total,2)+" \u00b7 "+(r.d>=0?"+":"")+f(r.d,2)+"% "+(r.ok?"OK":"NG")}
 function openActions(i){selIdx=i;$("stt").textContent=recs[i].id;$("sc").textContent=L("sCopy");$("sheet").hidden=false}
 function closeActions(){$("sheet").hidden=true;selIdx=-1}
@@ -478,6 +485,8 @@ function addStep2(){var p=num("sp2"),e=num("se2");if(isNaN(p)||isNaN(e))return;s
 function setStages(s){stages=s;$("st1").className=s===1?"on":"";$("st2").className=s===2?"on":"";$("stage2").hidden=s!==2;$("s1h").hidden=s!==2;$("mhseg").hidden=s!==2;$("mend2").hidden=!(s===2&&mheads===2);calc()}
 function addRead(){var v=num("rd");if(isNaN(v)||!nstr||reads.length>=nstr)return;reads.push(v);$("rd").value="";calc();$("rd").focus()}
 function addRead2(){var v=num("rd2");if(isNaN(v)||!nstr||reads2.length>=nstr)return;reads2.push(v);$("rd2").value="";calc();$("rd2").focus()}
+function setOrient(v){orient=v;$("o1").className=v==="H"?"on":"";$("o2").className=v==="V"?"on":"";calc()}
+$("o1").onclick=function(){setOrient("H")};$("o2").onclick=function(){setOrient("V")};
 $("ns").onchange=function(){nstr=parseInt(this.value,10)||0;reads=reads.slice(0,nstr);reads2=reads2.slice(0,nstr);calc()};
 $("viewall").onclick=function(){setAll(!showAll)};
 $("viewsheet").onclick=function(){openSheet(recs)};

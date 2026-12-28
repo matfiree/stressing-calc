@@ -2,7 +2,9 @@
 
 Semua fail dalam folder ni terus duduk di **root** (tiada subfolder), supaya senang diupload dari phone.
 
-Fail: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
+Fail (10): index.html, manifest.webmanifest, sw.js, pdf.min.mjs, pdf.worker.min.mjs, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png, README.md
+
+Penting: pdf.min.mjs dan pdf.worker.min.mjs diperlukan untuk fungsi Import jadual elongation (PDF). Kalau lupa upload, import PDF tak jalan.
 
 ## GitHub Pages (percuma, boleh dari phone)
 1. Buat akaun di github.com. Tekan New repository, nama contoh `stressing-calc`, pilih Public.
@@ -18,6 +20,6 @@ app.netlify.com/drop, seret folder ni.
 iPhone Safari: Share > Add to Home Screen. Android Chrome: menu > Install app.
 
 ## Bila ubah app
-Gantikan index.html, dan naikkan nombor `stressing-v11` dalam sw.js (v9, v10...).
+Gantikan index.html, dan naikkan nombor `stressing-v12` dalam sw.js (v9, v10...).
 
 Catatan: rekod disimpan dalam browser masing-masing. Dapatkan kebenaran Nehemiah untuk logo dan format sheet, dan minta jurutera sahkan formula sebelum guna rasmi.

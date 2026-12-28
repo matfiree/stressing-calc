@@ -175,6 +175,9 @@ html:not(.js) main,html:not(.js) #splash{display:none}
 .oh{display:flex;flex:none;border-right:1.5px solid var(--line)}
 .oh button{padding:0 12px;min-width:40px;border-radius:0;font-size:18px;letter-spacing:0;background:transparent;color:var(--muted)}
 .oh button.on{background:var(--accent);color:var(--accent-ink)}
+.schedbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.schedbar span{font-size:13px;color:var(--muted)}
+#schedHit{color:var(--accent);font-family:var(--mono);font-size:13px;font-weight:500}
 </style>
 </head>
 <body>
@@ -188,12 +191,15 @@ html:not(.js) main,html:not(.js) #splash{display:none}
 <div class="seg lang"><button type="button" id="lm" class="on">BM</button><button type="button" id="le">EN</button></div>
 </div>
 
+<div class="schedbar"><button class="sm" id="impPdf" type="button" data-i="imp"></button><button class="sm" id="schedClr" type="button" data-i="schedClear" hidden></button><span id="schedInfo"></span><input type="file" id="pdfIn" accept="application/pdf" hidden></div>
+
 <fieldset>
 <legend>Tendon</legend>
 <div class="seg"><button type="button" id="mm" class="on">Multijack</button><button type="button" id="mn">Monojack</button></div>
 <div class="grid">
-<label>Tendon no.<div class="tnw"><span class="oh"><button type="button" id="o1" title="Horizontal" aria-label="Horizontal">H</button><button type="button" id="o2" title="Vertical" aria-label="Vertical">V</button></span><input id="tid" placeholder="0"></div></label>
+<label>Tendon no.<div class="tnw"><span class="oh"><button type="button" id="o1" title="Horizontal" aria-label="Horizontal">H</button><button type="button" id="o2" title="Vertical" aria-label="Vertical">V</button></span><input id="tid" placeholder="0" list="tlist" autocomplete="off" autocapitalize="characters"><datalist id="tlist"></datalist></div></label>
 <label>Theoretical extension<input id="theo" type="number" inputmode="decimal" placeholder="0"></label>
+<div class="calc" id="schedHit" hidden style="grid-column:1/-1;padding-top:0"></div>
 <label><span data-i="tol"></span><input id="tol" type="number" inputmode="decimal" placeholder="0"></label>
 <span></span>
 <label class="mo" hidden><span data-i="pf"></span><input id="pf" type="number" inputmode="decimal" placeholder="0"></label>
@@ -274,13 +280,13 @@ html:not(.js) main,html:not(.js) #splash{display:none}
 var $=function(i){return document.getElementById(i)};
 var T={
 ms:{tol:"Toleransi (±%)",pf:"Pressure akhir",pi:"Pressure initial",lgMulti:"Bacaan ikut pressure",add:"Tambah",thRead:"Bacaan",thAdd:"Tambah",ret:"Bacaan lepas lock-off (balik ke pressure awal)",lgMono:"Extension tiap strand",h1:"1 kepala",h2:"2 kepala",rd:"Bacaan strand (mm)",rd2:"Bacaan hujung 2 (mm), ditambah terus",save:"Simpan rekod",reset:"Kosongkan bacaan",lgRec:"Rekod",thTeori:"Teori",thAkhir:"Akhir",thBeza:"Beza",empty:"Belum ada rekod lagi.",copy:"Salin rekod",clear:"Padam semua rekod",
-st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"Hujung 2",e2s:"Bacaan awal",e2f:"Bacaan akhir",e2r:"Lepas lock-off",rEnd2a:"Hujung 2: tambahan",rEnd2d:"Hujung 2: draw-in",viewAll:"Lihat semua rekod",sCopy:"Salin",oH:"Horizontal",oV:"Vertical",m10:"Pilih Horizontal atau Vertical dulu.",ns:"Bilangan strand",m9:"Pilih bilangan strand dulu.",disc:"Alat bantu kiraan sahaja. Sila semak dan sahkan keputusan dengan jurutera bertauliah.",lgInfo:"Maklumat sheet",viewSheet:"Lihat sheet",sPrint:"Cetak / PDF",sClose:"Tutup",sHint:"Screenshot, atau Share → Print → Simpan PDF.",sSheet:"Sheet",sSelect:"Pilih",sAll:"Pilih semua",sNone:"Nyahpilih semua",selN:"dipilih",recs:"rekod",sDel:"Padam",sCancel:"Batal",hold:"Tekan lama pada tendon untuk salin atau padam.",confirmDel1:"Padam rekod",hideAll:"Sembunyi rekod",noCalc:"Tiada butiran kiraan (rekod lama).",s1h:"Peringkat 1",s2h:"Peringkat 2 (mula semula dari pressure terakhir)",rStage2:"Peringkat 2",m8:"Masukkan bacaan peringkat 2.",capNo:"Jawapan akhir",m6:"Masukkan toleransi.",m7:"Masukkan pressure akhir dan pressure initial (initial mesti lebih kecil).",afterInit:"Pressure selepas initial: ",capLim:"Jawapan akhir (had ±",rDiff:"Beza",rScale:"Skala ke pressure 0",rDraw:"Draw-in lock-off",rEnd2:"Hujung 2: purata",rAvg:"Purata bacaan",rFinal:"Extension akhir",target:"Sasaran bacaan: ",noread:"Belum ada bacaan.",pass:"LULUS",fail:"GAGAL",limit:"had ±",
+st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"Hujung 2",e2s:"Bacaan awal",e2f:"Bacaan akhir",e2r:"Lepas lock-off",rEnd2a:"Hujung 2: tambahan",rEnd2d:"Hujung 2: draw-in",viewAll:"Lihat semua rekod",sCopy:"Salin",imp:"Import jadual elongation (PDF)",schedClear:"Padam jadual",impBusy:"Membaca PDF...",impOk:"tendon dalam jadual",impNone:"Tiada tendon ditemui dalam PDF ni. Pastikan ia jadual Elongation Summary Result.",impErr:"Tak dapat baca PDF ni.",hitFound:"Jadual:",hitStr:"strand",hitNone:"Tak jumpa dalam jadual",oH:"Horizontal",oV:"Vertical",m10:"Pilih Horizontal atau Vertical dulu.",ns:"Bilangan strand",m9:"Pilih bilangan strand dulu.",disc:"Alat bantu kiraan sahaja. Sila semak dan sahkan keputusan dengan jurutera bertauliah.",lgInfo:"Maklumat sheet",viewSheet:"Lihat sheet",sPrint:"Cetak / PDF",sClose:"Tutup",sHint:"Screenshot, atau Share → Print → Simpan PDF.",sSheet:"Sheet",sSelect:"Pilih",sAll:"Pilih semua",sNone:"Nyahpilih semua",selN:"dipilih",recs:"rekod",sDel:"Padam",sCancel:"Batal",hold:"Tekan lama pada tendon untuk salin atau padam.",confirmDel1:"Padam rekod",hideAll:"Sembunyi rekod",noCalc:"Tiada butiran kiraan (rekod lama).",s1h:"Peringkat 1",s2h:"Peringkat 2 (mula semula dari pressure terakhir)",rStage2:"Peringkat 2",m8:"Masukkan bacaan peringkat 2.",capNo:"Jawapan akhir",m6:"Masukkan toleransi.",m7:"Masukkan pressure akhir dan pressure initial (initial mesti lebih kecil).",afterInit:"Pressure selepas initial: ",capLim:"Jawapan akhir (had ±",rDiff:"Beza",rScale:"Skala ke pressure 0",rDraw:"Draw-in lock-off",rEnd2:"Hujung 2: purata",rAvg:"Purata bacaan",rFinal:"Extension akhir",target:"Sasaran bacaan: ",noread:"Belum ada bacaan.",pass:"LULUS",fail:"GAGAL",limit:"had ±",
 m1:"Masukkan bacaan pressure dan bacaan lepas lock-off.",m2:"Masukkan bacaan hujung 2.",m3:"Masukkan bacaan strand.",m4:"Masukkan theoretical extension.",m5:"Isi bacaan dan theoretical dulu.",copied:"Dah salin",nocopy:"Tak boleh salin",confirmDel:"Padam semua rekod?",rm:"Buang",hdr:"Tendon\tJenis\tTeori(mm)\tAkhir(mm)\tBeza(%)\tStatus\n"},
 en:{tol:"Tolerance (±%)",pf:"Final pressure",pi:"Initial pressure",lgMulti:"Readings by pressure",add:"Add",thRead:"Reading",thAdd:"Added",ret:"Reading after lock-off (back to initial pressure)",lgMono:"Extension per strand",h1:"Single end",h2:"Double end",rd:"Strand reading (mm)",rd2:"End 2 reading (mm), added directly",save:"Save record",reset:"Clear readings",lgRec:"Records",thTeori:"Theory",thAkhir:"Final",thBeza:"Diff",empty:"No records yet.",copy:"Copy records",clear:"Delete all records",
-st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"End 2",e2s:"Start reading",e2f:"Final reading",e2r:"After lock-off",rEnd2a:"End 2: added",rEnd2d:"End 2: draw-in",viewAll:"View all records",sCopy:"Copy",oH:"Horizontal",oV:"Vertical",m10:"Select Horizontal or Vertical first.",ns:"Number of strands",m9:"Select the number of strands first.",disc:"Calculation aid only. Please verify the results with a qualified engineer.",lgInfo:"Sheet details",viewSheet:"View sheet",sPrint:"Print / PDF",sClose:"Close",sHint:"Screenshot, or Share → Print → Save as PDF.",sSheet:"Sheet",sSelect:"Select",sAll:"Select all",sNone:"Deselect all",selN:"selected",recs:"records",sDel:"Delete",sCancel:"Cancel",hold:"Press and hold a tendon to copy or delete.",confirmDel1:"Delete record",hideAll:"Hide records",noCalc:"No calculation details (older record).",s1h:"Stage 1",s2h:"Stage 2 (restart from the last pressure)",rStage2:"Stage 2",m8:"Enter the stage 2 readings.",capNo:"Final answer",m6:"Enter the tolerance.",m7:"Enter the final pressure and the initial pressure (initial must be smaller).",afterInit:"Pressure after initial: ",capLim:"Final answer (limit ±",rDiff:"Difference",rScale:"Scaled to pressure 0",rDraw:"Lock-off draw-in",rEnd2:"End 2: average",rAvg:"Average reading",rFinal:"Final extension",target:"Target reading: ",noread:"No readings yet.",pass:"PASS",fail:"FAIL",limit:"limit ±",
+st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"End 2",e2s:"Start reading",e2f:"Final reading",e2r:"After lock-off",rEnd2a:"End 2: added",rEnd2d:"End 2: draw-in",viewAll:"View all records",sCopy:"Copy",imp:"Import elongation schedule (PDF)",schedClear:"Clear schedule",impBusy:"Reading PDF...",impOk:"tendons in schedule",impNone:"No tendons found in this PDF. Make sure it is the Elongation Summary Result table.",impErr:"Could not read this PDF.",hitFound:"Schedule:",hitStr:"strands",hitNone:"Not in the schedule",oH:"Horizontal",oV:"Vertical",m10:"Select Horizontal or Vertical first.",ns:"Number of strands",m9:"Select the number of strands first.",disc:"Calculation aid only. Please verify the results with a qualified engineer.",lgInfo:"Sheet details",viewSheet:"View sheet",sPrint:"Print / PDF",sClose:"Close",sHint:"Screenshot, or Share → Print → Save as PDF.",sSheet:"Sheet",sSelect:"Select",sAll:"Select all",sNone:"Deselect all",selN:"selected",recs:"records",sDel:"Delete",sCancel:"Cancel",hold:"Press and hold a tendon to copy or delete.",confirmDel1:"Delete record",hideAll:"Hide records",noCalc:"No calculation details (older record).",s1h:"Stage 1",s2h:"Stage 2 (restart from the last pressure)",rStage2:"Stage 2",m8:"Enter the stage 2 readings.",capNo:"Final answer",m6:"Enter the tolerance.",m7:"Enter the final pressure and the initial pressure (initial must be smaller).",afterInit:"Pressure after initial: ",capLim:"Final answer (limit ±",rDiff:"Difference",rScale:"Scaled to pressure 0",rDraw:"Lock-off draw-in",rEnd2:"End 2: average",rAvg:"Average reading",rFinal:"Final extension",target:"Target reading: ",noread:"No readings yet.",pass:"PASS",fail:"FAIL",limit:"limit ±",
 m1:"Enter the pressure readings and the lock-off reading.",m2:"Enter the end 2 readings.",m3:"Enter the strand readings.",m4:"Enter the theoretical extension.",m5:"Fill in the readings and theoretical first.",copied:"Copied",nocopy:"Can't copy",confirmDel:"Delete all records?",rm:"Remove",hdr:"Tendon\tType\tTheory(mm)\tFinal(mm)\tDiff(%)\tStatus\n"}
 };
-var orient="",nstr=0,showAll=false,lang="ms",mode="multi",heads=1,mheads=1,stages=1,reads=[],reads2=[],steps=[],steps2=[],recs=[],cur=null;
+var sched=loadSched(),orient="",nstr=0,showAll=false,lang="ms",mode="multi",heads=1,mheads=1,stages=1,reads=[],reads2=[],steps=[],steps2=[],recs=[],cur=null;
 try{var sl=localStorage.getItem("ptlang");if(sl==="en"||sl==="ms")lang=sl}catch(e){}
 try{var s=localStorage.getItem("ptrecs3");if(s)recs=JSON.parse(s)}catch(e){}
 function L(k){return T[lang][k]}
@@ -417,6 +423,81 @@ function buildSheet(list){
 function fitPaper(){var p=$("paper"),w=$("pw"),sc=Math.min(1,($("sv").clientWidth-20)/760);p.style.zoom="";p.style.transformOrigin="top left";p.style.transform="scale("+sc+")";w.style.width=(760*sc)+"px";w.style.height=(p.offsetHeight*sc)+"px"}
 window.addEventListener("resize",function(){if(!$("sv").hidden)fitPaper()});
 function openSheet(list){$("paper").innerHTML=buildSheet(list);$("sv").hidden=false;fitPaper()}
+function loadSched(){try{return JSON.parse(localStorage.getItem("ptsched")||"{}")||{}}catch(e){return {}}}
+function saveSched(){try{localStorage.setItem("ptsched",JSON.stringify(sched))}catch(e){}}
+function toLines(items){
+  var its=items.filter(function(i){return i.str&&i.str.trim()}).map(function(i){return {s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0}});
+  its.sort(function(a,b){return b.y-a.y||a.x-b.x});
+  var out=[],cur=null;
+  its.forEach(function(i){if(!cur||Math.abs(cur.y-i.y)>3){cur={y:i.y,p:[]};out.push(cur)}cur.p.push(i)});
+  return out.map(function(l){
+    l.p.sort(function(a,b){return a.x-b.x});
+    var t="",prev=null;
+    l.p.forEach(function(i){t+=(prev&&i.x-(prev.x+prev.w)<=1.5)?i.s:" "+i.s;prev=i});
+    return t.replace(/\s+/g," ").trim();
+  });
+}
+function parseSchedule(lines){
+  var rows={},meta={project:"",mark:""},ctx={o:"",lvl:""},n=0;
+  lines.forEach(function(L0){
+    var t=L0.replace(/\s+/g," ").trim(),m=t.match(/^Project Name\s*:\s*(.+)$/i);
+    if(m){meta.project=m[1].trim();return}
+    m=t.match(/^Level\s*:\s*(.+)$/i);
+    if(m){var lv=m[1].trim(),o=lv.match(/^(.*?)\s*-\s*(HORIZONTAL|VERTICAL)\s*(.*)$/i);
+      if(o){ctx.o=o[2].toUpperCase()==="VERTICAL"?"V":"H";ctx.lvl=(o[1]+" "+o[3]).replace(/\s+/g," ").trim()}else{ctx.o="";ctx.lvl=lv}
+      if(!meta.mark)meta.mark=ctx.lvl;return}
+    var r=t.match(/^([A-Za-z]+\d*-\d+[A-Za-z]?)\s+([\d.]+)\s+(Both\s*\(\w+\)|Left|Right)\s+(\d+)\s+(\d+)%\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)$/);
+    if(r){var key=r[1].toUpperCase();
+      rows[key]={id:r[1],len:parseFloat(r[2]),end:r[3].replace(/\s+/g," "),strands:parseInt(r[4],10),pct:parseInt(r[5],10),theo:parseInt(r[11],10),o:ctx.o||(key.charAt(0)==="V"?"V":"H"),lvl:ctx.lvl,i:n};n++}
+  });
+  return {rows:rows,meta:meta,n:n};
+}
+function schedUI(){
+  var ks=Object.keys(sched),dl=$("tlist");
+  $("schedInfo").textContent=ks.length?ks.length+" "+L("impOk"):"";
+  $("schedClr").hidden=!ks.length;
+  ks.sort(function(a,b){return sched[a].i-sched[b].i});
+  dl.innerHTML="";ks.forEach(function(k){var o=document.createElement("option");o.value=sched[k].id;dl.appendChild(o)});
+}
+function autoFill(){
+  var hit=$("schedHit"),key=($("tid").value||"").replace(/\s+/g,"").toUpperCase(),r=sched[key];
+  if(!Object.keys(sched).length||!key){hit.hidden=true;return}
+  if(!r){if(key.length>=5){hit.hidden=false;hit.textContent=L("hitNone")}else{hit.hidden=true}return}
+  $("theo").value=r.theo;
+  orient=r.o;$("o1").className=orient==="H"?"on":"";$("o2").className=orient==="V"?"on":"";
+  if(r.strands>=1&&r.strands<=5){nstr=r.strands;$("ns").value=String(r.strands);reads=reads.slice(0,nstr);reads2=reads2.slice(0,nstr)}
+  hit.hidden=false;hit.textContent=L("hitFound")+" "+r.strands+" "+L("hitStr")+" \u00b7 "+r.end+" \u00b7 "+r.len+" m \u00b7 "+r.theo+" mm";
+  setHeads(/^Both/i.test(r.end)?2:1);
+}
+function nextTendon(curId){
+  var r0=sched[(curId||"").replace(/\s+/g,"").toUpperCase()];
+  if(r0){for(var k in sched){if(sched[k].i===r0.i+1)return sched[k].id}}
+  var m=(curId||"").match(/^(.*?)(\d+)$/);
+  if(m){var nn=String(parseInt(m[2],10)+1);while(nn.length<m[2].length)nn="0"+nn;return m[1]+nn}
+  return curId;
+}
+function importPdf(file){
+  var info=$("schedInfo"),pdfjs;info.textContent=L("impBusy");
+  import("./pdf.min.mjs").then(function(m){pdfjs=m;pdfjs.GlobalWorkerOptions.workerSrc="./pdf.worker.min.mjs";return file.arrayBuffer()})
+  .then(function(buf){return pdfjs.getDocument({data:buf}).promise})
+  .then(function(doc){
+    var lines=[],chain=Promise.resolve();
+    for(var p=1;p<=doc.numPages;p++){(function(p){chain=chain.then(function(){return doc.getPage(p)}).then(function(pg){return pg.getTextContent()}).then(function(tc){lines=lines.concat(toLines(tc.items))})})(p)}
+    return chain.then(function(){return lines});
+  })
+  .then(function(lines){
+    var res=parseSchedule(lines);
+    if(!res.n){info.textContent=L("impNone");return}
+    var base=0;Object.keys(sched).forEach(function(k){base=Math.max(base,sched[k].i+1)});
+    Object.keys(res.rows).forEach(function(k){res.rows[k].i+=base;sched[k]=res.rows[k]});
+    saveSched();
+    if(res.meta.project&&!$("hf_project").value)$("hf_project").value=res.meta.project;
+    if(res.meta.mark&&!$("hf_mark").value)$("hf_mark").value=res.meta.mark;
+    try{localStorage.setItem("ptsheet",JSON.stringify(getInfo()))}catch(e){}
+    schedUI();autoFill();
+  })
+  .catch(function(){info.textContent=L("impErr")});
+}
 var selMode=false,picked={};
 function pickedN(){return Object.keys(picked).length}
 function mkBtn(t,cls,fn){var b=document.createElement("button");b.type="button";b.className="sm "+(cls||"");b.textContent=t;b.onclick=fn;return b}
@@ -478,7 +559,7 @@ function setMode(m){
   calc();
 }
 function setHeads(h){heads=h;$("h1").className=h===1?"on":"";$("h2").className=h===2?"on":"";$("end2").hidden=h!==2;calc()}
-function setLang(l){lang=l;try{localStorage.setItem("ptlang",l)}catch(e){}applyLang();setAll(showAll);calc()}
+function setLang(l){lang=l;try{localStorage.setItem("ptlang",l)}catch(e){}applyLang();schedUI();setAll(showAll);calc()}
 function addStep(){var p=num("sp"),e=num("se");if(isNaN(p)||isNaN(e))return;steps.push({p:p,e:e});$("sp").value="";$("se").value="";calc();$("sp").focus()}
 function setMheads(h){mheads=h;$("mh1").className=h===1?"on":"";$("mh2").className=h===2?"on":"";$("mend2").hidden=!(stages===2&&h===2);calc()}
 function addStep2(){var p=num("sp2"),e=num("se2");if(isNaN(p)||isNaN(e))return;steps2.push({p:p,e:e});$("sp2").value="";$("se2").value="";calc();$("sp2").focus()}
@@ -488,6 +569,10 @@ function addRead2(){var v=num("rd2");if(isNaN(v)||!nstr||reads2.length>=nstr)ret
 function setOrient(v){orient=v;$("o1").className=v==="H"?"on":"";$("o2").className=v==="V"?"on":"";calc()}
 $("o1").onclick=function(){setOrient("H")};$("o2").onclick=function(){setOrient("V")};
 $("ns").onchange=function(){nstr=parseInt(this.value,10)||0;reads=reads.slice(0,nstr);reads2=reads2.slice(0,nstr);calc()};
+$("impPdf").onclick=function(){$("pdfIn").click()};
+$("pdfIn").onchange=function(){var f=this.files&&this.files[0];if(f)importPdf(f);this.value=""};
+$("schedClr").onclick=function(){ask(L("schedClear")+"?",L("sDel"),function(){sched={};saveSched();schedUI();$("schedHit").hidden=true})};
+$("tid").addEventListener("input",autoFill);
 $("viewall").onclick=function(){setAll(!showAll)};
 $("viewsheet").onclick=function(){openSheet(recs)};
 $("svx").onclick=function(){$("sv").hidden=true};
@@ -512,13 +597,13 @@ $("reset").onclick=clearReads;
 $("save").onclick=function(){
   if(!cur){var st=$("status");st.className="status bad";st.textContent=L("m5");return}
   recs.push(cur);persist();render();
-  var m=cur.id.match(/^(.*?)(\d+)$/);if(m)$("tid").value=m[1]+(parseInt(m[2],10)+1);
-  $("theo").value="";clearReads();
+  var m=cur.id.match(/^(.*?)(\d+)$/);$("tid").value=nextTendon(cur.id);
+  $("theo").value="";autoFill();clearReads();
 };
 (function(){var sp=$("splash"),lg=document.querySelector(".logo"),gone=false;if(lg)$("spimg").src=lg.src;
 function hide(){if(gone)return;gone=true;sp.className="out";setTimeout(function(){if(sp.parentNode)sp.parentNode.removeChild(sp)},600)}
 sp.onclick=hide;setTimeout(hide,2300)})();
-applyLang();render();setMode("multi");
+applyLang();schedUI();render();setMode("multi");
 })();
 if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js")});
 </script>

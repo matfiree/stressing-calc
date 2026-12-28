@@ -1,9 +1,9 @@
 // Naikkan nombor V setiap kali kau ubah index.html supaya pengguna dapat versi baru.
-var V="stressing-v11";
+var V="stressing-v12";
 var CORE=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 
 self.addEventListener("install",function(e){
-  e.waitUntil(caches.open(V).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}));
+  e.waitUntil(caches.open(V).then(function(c){return c.addAll(CORE).then(function(){return Promise.all(["pdf.min.mjs","pdf.worker.min.mjs"].map(function(u){return c.add(u).catch(function(){})}))})}).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener("activate",function(e){
   e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}));

@@ -178,6 +178,7 @@ html:not(.js) main,html:not(.js) #splash{display:none}
 .schedbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
 .schedbar span{font-size:13px;color:var(--muted)}
 #schedHit{color:var(--accent);font-family:var(--mono);font-size:13px;font-weight:500}
+.schedbar select{flex:1 1 100%;margin:0}
 </style>
 </head>
 <body>
@@ -191,7 +192,7 @@ html:not(.js) main,html:not(.js) #splash{display:none}
 <div class="seg lang"><button type="button" id="lm" class="on">BM</button><button type="button" id="le">EN</button></div>
 </div>
 
-<div class="schedbar"><button class="sm" id="impPdf" type="button" data-i="imp"></button><button class="sm" id="schedClr" type="button" data-i="schedClear" hidden></button><span id="schedInfo"></span><input type="file" id="pdfIn" accept="application/pdf" hidden></div>
+<div class="schedbar"><button class="sm" id="impPdf" type="button" data-i="imp"></button><button class="sm" id="schedClr" type="button" data-i="schedClear" hidden></button><span id="schedInfo"></span><input type="file" id="pdfIn" accept="application/pdf" hidden><select id="schedPick" hidden></select></div>
 
 <fieldset>
 <legend>Tendon</legend>
@@ -271,7 +272,7 @@ html:not(.js) main,html:not(.js) #splash{display:none}
 <div id="sheet" hidden><div class="sheet-bg" id="sbg"></div><div class="sheet-box"><div class="sheet-t" id="stt"></div><button class="block" id="sc" type="button" data-i="sCopy"></button><button class="block ghost" id="sd" type="button" data-i="sDel"></button><button class="block ghost" id="sx" type="button" data-i="sCancel"></button></div></div>
 <div id="cfm" hidden><div class="sheet-bg" id="cbg"></div><div class="sheet-box"><div class="sheet-t" id="cmsg"></div><button class="block" id="cyes" type="button"></button><button class="block ghost" id="cno" type="button" data-i="sCancel"></button></div></div>
 <div class="disc" data-i="disc"></div>
-<div class="wm">Created by Wan Adi</div>
+<div class="wm">Created by Wan Adi · v13</div>
 </main>
 <div id="sv" hidden><div class="sv-bar"><button class="sm" id="svx" type="button" data-i="sClose"></button><span class="sv-h" data-i="sHint"></span><button class="sm" id="svp" type="button" data-i="sPrint"></button></div><div class="sv-body"><div id="pw"><div class="paper" id="paper"></div></div></div></div>
 
@@ -280,10 +281,10 @@ html:not(.js) main,html:not(.js) #splash{display:none}
 var $=function(i){return document.getElementById(i)};
 var T={
 ms:{tol:"Toleransi (±%)",pf:"Pressure akhir",pi:"Pressure initial",lgMulti:"Bacaan ikut pressure",add:"Tambah",thRead:"Bacaan",thAdd:"Tambah",ret:"Bacaan lepas lock-off (balik ke pressure awal)",lgMono:"Extension tiap strand",h1:"1 kepala",h2:"2 kepala",rd:"Bacaan strand (mm)",rd2:"Bacaan hujung 2 (mm), ditambah terus",save:"Simpan rekod",reset:"Kosongkan bacaan",lgRec:"Rekod",thTeori:"Teori",thAkhir:"Akhir",thBeza:"Beza",empty:"Belum ada rekod lagi.",copy:"Salin rekod",clear:"Padam semua rekod",
-st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"Hujung 2",e2s:"Bacaan awal",e2f:"Bacaan akhir",e2r:"Lepas lock-off",rEnd2a:"Hujung 2: tambahan",rEnd2d:"Hujung 2: draw-in",viewAll:"Lihat semua rekod",sCopy:"Salin",imp:"Import jadual elongation (PDF)",schedClear:"Padam jadual",impBusy:"Membaca PDF...",impOk:"tendon dalam jadual",impNone:"Tiada tendon ditemui dalam PDF ni. Pastikan ia jadual Elongation Summary Result.",impErr:"Tak dapat baca PDF ni.",hitFound:"Jadual:",hitStr:"strand",hitNone:"Tak jumpa dalam jadual",oH:"Horizontal",oV:"Vertical",m10:"Pilih Horizontal atau Vertical dulu.",ns:"Bilangan strand",m9:"Pilih bilangan strand dulu.",disc:"Alat bantu kiraan sahaja. Sila semak dan sahkan keputusan dengan jurutera bertauliah.",lgInfo:"Maklumat sheet",viewSheet:"Lihat sheet",sPrint:"Cetak / PDF",sClose:"Tutup",sHint:"Screenshot, atau Share → Print → Simpan PDF.",sSheet:"Sheet",sSelect:"Pilih",sAll:"Pilih semua",sNone:"Nyahpilih semua",selN:"dipilih",recs:"rekod",sDel:"Padam",sCancel:"Batal",hold:"Tekan lama pada tendon untuk salin atau padam.",confirmDel1:"Padam rekod",hideAll:"Sembunyi rekod",noCalc:"Tiada butiran kiraan (rekod lama).",s1h:"Peringkat 1",s2h:"Peringkat 2 (mula semula dari pressure terakhir)",rStage2:"Peringkat 2",m8:"Masukkan bacaan peringkat 2.",capNo:"Jawapan akhir",m6:"Masukkan toleransi.",m7:"Masukkan pressure akhir dan pressure initial (initial mesti lebih kecil).",afterInit:"Pressure selepas initial: ",capLim:"Jawapan akhir (had ±",rDiff:"Beza",rScale:"Skala ke pressure 0",rDraw:"Draw-in lock-off",rEnd2:"Hujung 2: purata",rAvg:"Purata bacaan",rFinal:"Extension akhir",target:"Sasaran bacaan: ",noread:"Belum ada bacaan.",pass:"LULUS",fail:"GAGAL",limit:"had ±",
+st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"Hujung 2",e2s:"Bacaan awal",e2f:"Bacaan akhir",e2r:"Lepas lock-off",rEnd2a:"Hujung 2: tambahan",rEnd2d:"Hujung 2: draw-in",viewAll:"Lihat semua rekod",sCopy:"Salin",imp:"Import jadual elongation (PDF)",schedClear:"Padam jadual",impBusy:"Membaca PDF...",impOk:"tendon dalam jadual",impNone:"Tiada tendon ditemui dalam PDF ni. Pastikan ia jadual Elongation Summary Result.",impErr:"Tak dapat baca PDF ni.",hitFound:"Jadual:",hitStr:"strand",hitNone:"Tak jumpa dalam jadual. Taip penuh (cth H1-001) atau pilih dari senarai.",hitMany:"Banyak padanan:",pick:"Pilih tendon dari jadual...",oH:"Horizontal",oV:"Vertical",m10:"Pilih Horizontal atau Vertical dulu.",ns:"Bilangan strand",m9:"Pilih bilangan strand dulu.",disc:"Alat bantu kiraan sahaja. Sila semak dan sahkan keputusan dengan jurutera bertauliah.",lgInfo:"Maklumat sheet",viewSheet:"Lihat sheet",sPrint:"Cetak / PDF",sClose:"Tutup",sHint:"Screenshot, atau Share → Print → Simpan PDF.",sSheet:"Sheet",sSelect:"Pilih",sAll:"Pilih semua",sNone:"Nyahpilih semua",selN:"dipilih",recs:"rekod",sDel:"Padam",sCancel:"Batal",hold:"Tekan lama pada tendon untuk salin atau padam.",confirmDel1:"Padam rekod",hideAll:"Sembunyi rekod",noCalc:"Tiada butiran kiraan (rekod lama).",s1h:"Peringkat 1",s2h:"Peringkat 2 (mula semula dari pressure terakhir)",rStage2:"Peringkat 2",m8:"Masukkan bacaan peringkat 2.",capNo:"Jawapan akhir",m6:"Masukkan toleransi.",m7:"Masukkan pressure akhir dan pressure initial (initial mesti lebih kecil).",afterInit:"Pressure selepas initial: ",capLim:"Jawapan akhir (had ±",rDiff:"Beza",rScale:"Skala ke pressure 0",rDraw:"Draw-in lock-off",rEnd2:"Hujung 2: purata",rAvg:"Purata bacaan",rFinal:"Extension akhir",target:"Sasaran bacaan: ",noread:"Belum ada bacaan.",pass:"LULUS",fail:"GAGAL",limit:"had ±",
 m1:"Masukkan bacaan pressure dan bacaan lepas lock-off.",m2:"Masukkan bacaan hujung 2.",m3:"Masukkan bacaan strand.",m4:"Masukkan theoretical extension.",m5:"Isi bacaan dan theoretical dulu.",copied:"Dah salin",nocopy:"Tak boleh salin",confirmDel:"Padam semua rekod?",rm:"Buang",hdr:"Tendon\tJenis\tTeori(mm)\tAkhir(mm)\tBeza(%)\tStatus\n"},
 en:{tol:"Tolerance (±%)",pf:"Final pressure",pi:"Initial pressure",lgMulti:"Readings by pressure",add:"Add",thRead:"Reading",thAdd:"Added",ret:"Reading after lock-off (back to initial pressure)",lgMono:"Extension per strand",h1:"Single end",h2:"Double end",rd:"Strand reading (mm)",rd2:"End 2 reading (mm), added directly",save:"Save record",reset:"Clear readings",lgRec:"Records",thTeori:"Theory",thAkhir:"Final",thBeza:"Diff",empty:"No records yet.",copy:"Copy records",clear:"Delete all records",
-st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"End 2",e2s:"Start reading",e2f:"Final reading",e2r:"After lock-off",rEnd2a:"End 2: added",rEnd2d:"End 2: draw-in",viewAll:"View all records",sCopy:"Copy",imp:"Import elongation schedule (PDF)",schedClear:"Clear schedule",impBusy:"Reading PDF...",impOk:"tendons in schedule",impNone:"No tendons found in this PDF. Make sure it is the Elongation Summary Result table.",impErr:"Could not read this PDF.",hitFound:"Schedule:",hitStr:"strands",hitNone:"Not in the schedule",oH:"Horizontal",oV:"Vertical",m10:"Select Horizontal or Vertical first.",ns:"Number of strands",m9:"Select the number of strands first.",disc:"Calculation aid only. Please verify the results with a qualified engineer.",lgInfo:"Sheet details",viewSheet:"View sheet",sPrint:"Print / PDF",sClose:"Close",sHint:"Screenshot, or Share → Print → Save as PDF.",sSheet:"Sheet",sSelect:"Select",sAll:"Select all",sNone:"Deselect all",selN:"selected",recs:"records",sDel:"Delete",sCancel:"Cancel",hold:"Press and hold a tendon to copy or delete.",confirmDel1:"Delete record",hideAll:"Hide records",noCalc:"No calculation details (older record).",s1h:"Stage 1",s2h:"Stage 2 (restart from the last pressure)",rStage2:"Stage 2",m8:"Enter the stage 2 readings.",capNo:"Final answer",m6:"Enter the tolerance.",m7:"Enter the final pressure and the initial pressure (initial must be smaller).",afterInit:"Pressure after initial: ",capLim:"Final answer (limit ±",rDiff:"Difference",rScale:"Scaled to pressure 0",rDraw:"Lock-off draw-in",rEnd2:"End 2: average",rAvg:"Average reading",rFinal:"Final extension",target:"Target reading: ",noread:"No readings yet.",pass:"PASS",fail:"FAIL",limit:"limit ±",
+st1:"Multi 75UTS",st2:"Multi 60UTS",e2h:"End 2",e2s:"Start reading",e2f:"Final reading",e2r:"After lock-off",rEnd2a:"End 2: added",rEnd2d:"End 2: draw-in",viewAll:"View all records",sCopy:"Copy",imp:"Import elongation schedule (PDF)",schedClear:"Clear schedule",impBusy:"Reading PDF...",impOk:"tendons in schedule",impNone:"No tendons found in this PDF. Make sure it is the Elongation Summary Result table.",impErr:"Could not read this PDF.",hitFound:"Schedule:",hitStr:"strands",hitNone:"Not in the schedule. Type it in full (e.g. H1-001) or pick from the list.",hitMany:"Several matches:",pick:"Pick a tendon from the schedule...",oH:"Horizontal",oV:"Vertical",m10:"Select Horizontal or Vertical first.",ns:"Number of strands",m9:"Select the number of strands first.",disc:"Calculation aid only. Please verify the results with a qualified engineer.",lgInfo:"Sheet details",viewSheet:"View sheet",sPrint:"Print / PDF",sClose:"Close",sHint:"Screenshot, or Share → Print → Save as PDF.",sSheet:"Sheet",sSelect:"Select",sAll:"Select all",sNone:"Deselect all",selN:"selected",recs:"records",sDel:"Delete",sCancel:"Cancel",hold:"Press and hold a tendon to copy or delete.",confirmDel1:"Delete record",hideAll:"Hide records",noCalc:"No calculation details (older record).",s1h:"Stage 1",s2h:"Stage 2 (restart from the last pressure)",rStage2:"Stage 2",m8:"Enter the stage 2 readings.",capNo:"Final answer",m6:"Enter the tolerance.",m7:"Enter the final pressure and the initial pressure (initial must be smaller).",afterInit:"Pressure after initial: ",capLim:"Final answer (limit ±",rDiff:"Difference",rScale:"Scaled to pressure 0",rDraw:"Lock-off draw-in",rEnd2:"End 2: average",rAvg:"Average reading",rFinal:"Final extension",target:"Target reading: ",noread:"No readings yet.",pass:"PASS",fail:"FAIL",limit:"limit ±",
 m1:"Enter the pressure readings and the lock-off reading.",m2:"Enter the end 2 readings.",m3:"Enter the strand readings.",m4:"Enter the theoretical extension.",m5:"Fill in the readings and theoretical first.",copied:"Copied",nocopy:"Can't copy",confirmDel:"Delete all records?",rm:"Remove",hdr:"Tendon\tType\tTheory(mm)\tFinal(mm)\tDiff(%)\tStatus\n"}
 };
 var sched=loadSched(),orient="",nstr=0,showAll=false,lang="ms",mode="multi",heads=1,mheads=1,stages=1,reads=[],reads2=[],steps=[],steps2=[],recs=[],cur=null;
@@ -453,16 +454,40 @@ function parseSchedule(lines){
   return {rows:rows,meta:meta,n:n};
 }
 function schedUI(){
-  var ks=Object.keys(sched),dl=$("tlist");
+  var ks=Object.keys(sched),dl=$("tlist"),pk=$("schedPick");
   $("schedInfo").textContent=ks.length?ks.length+" "+L("impOk"):"";
   $("schedClr").hidden=!ks.length;
   ks.sort(function(a,b){return sched[a].i-sched[b].i});
-  dl.innerHTML="";ks.forEach(function(k){var o=document.createElement("option");o.value=sched[k].id;dl.appendChild(o)});
+  dl.innerHTML="";pk.innerHTML="";
+  var o0=document.createElement("option");o0.value="";o0.textContent=L("pick");pk.appendChild(o0);
+  ks.forEach(function(k){
+    var o=document.createElement("option");o.value=sched[k].id;dl.appendChild(o);
+    var o2=document.createElement("option");o2.value=sched[k].id;o2.textContent=sched[k].id+"  \u00b7  "+sched[k].strands+"S  \u00b7  "+sched[k].theo+" mm";pk.appendChild(o2);
+  });
+  pk.hidden=!ks.length;
 }
-function autoFill(){
-  var hit=$("schedHit"),key=($("tid").value||"").replace(/\s+/g,"").toUpperCase(),r=sched[key];
+function findTendon(raw){
+  var key=(raw||"").replace(/\s+/g,"").toUpperCase(),m=key.match(/^(?:([A-Z]+\d*)-?)?(\d+)([A-Z]?)$/),c=[];
+  Object.keys(sched).forEach(function(k){
+    var q=k.match(/^([A-Z]+\d*)-(\d+)([A-Z]?)$/);
+    if(!m||!q)return;
+    if(parseInt(q[2],10)!==parseInt(m[2],10)||q[3]!==m[3])return;
+    if(m[1]&&q[1].indexOf(m[1])!==0)return;
+    if(!m[1]&&orient&&sched[k].o!==orient)return;
+    c.push(k);
+  });
+  return {r:c.length===1?sched[c[0]]:null,n:c.length,list:c};
+}
+function autoFill(flex){
+  var hit=$("schedHit"),raw=$("tid").value||"",key=raw.replace(/\s+/g,"").toUpperCase();
   if(!Object.keys(sched).length||!key){hit.hidden=true;return}
-  if(!r){if(key.length>=5){hit.hidden=false;hit.textContent=L("hitNone")}else{hit.hidden=true}return}
+  var r=sched[key],f=null;
+  if(!r&&flex){f=findTendon(raw);r=f.r;if(r)$("tid").value=r.id}
+  if(!r){
+    if(flex&&f){hit.hidden=false;hit.textContent=f.n>1?L("hitMany")+" "+f.list.slice(0,4).map(function(k){return sched[k].id}).join(", "):L("hitNone")}
+    else{hit.hidden=true}
+    return;
+  }
   $("theo").value=r.theo;
   orient=r.o;$("o1").className=orient==="H"?"on":"";$("o2").className=orient==="V"?"on":"";
   if(r.strands>=1&&r.strands<=5){nstr=r.strands;$("ns").value=String(r.strands);reads=reads.slice(0,nstr);reads2=reads2.slice(0,nstr)}
@@ -572,7 +597,9 @@ $("ns").onchange=function(){nstr=parseInt(this.value,10)||0;reads=reads.slice(0,
 $("impPdf").onclick=function(){$("pdfIn").click()};
 $("pdfIn").onchange=function(){var f=this.files&&this.files[0];if(f)importPdf(f);this.value=""};
 $("schedClr").onclick=function(){ask(L("schedClear")+"?",L("sDel"),function(){sched={};saveSched();schedUI();$("schedHit").hidden=true})};
-$("tid").addEventListener("input",autoFill);
+$("tid").addEventListener("input",function(){autoFill(false)});
+$("tid").addEventListener("change",function(){autoFill(true)});
+$("schedPick").onchange=function(){if(!this.value)return;$("tid").value=this.value;autoFill(false);this.selectedIndex=0};
 $("viewall").onclick=function(){setAll(!showAll)};
 $("viewsheet").onclick=function(){openSheet(recs)};
 $("svx").onclick=function(){$("sv").hidden=true};
